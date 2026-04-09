@@ -1,0 +1,33 @@
+<div class="container py-4">
+  @if (employee) {
+    <h2 class="mb-4">Employee details</h2>
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-4">
+        <div class="row g-4">
+          <div class="col-12 col-md-auto text-center text-md-start">
+            <img
+              class="detail-photo rounded"
+              [src]="employee.employee_photo || placeholderImg"
+              alt=""
+              width="160"
+              height="160"
+              (error)="onImgError($event)"
+            />
+          </div>
+          <div class="col">
+            <p class="mb-2"><strong>Name:</strong> {{ employee.first_name }} {{ employee.last_name }}</p>
+            <p class="mb-2"><strong>Email:</strong> {{ employee.email }}</p>
+            <p class="mb-2"><strong>Gender:</strong> {{ employee.gender }}</p>
+            <p class="mb-2"><strong>Department:</strong> {{ employee.department }}</p>
+            <p class="mb-2"><strong>Designation:</strong> {{ employee.designation }}</p>
+            <p class="mb-2"><strong>Salary:</strong> {{ employee.salary | currency }}</p>
+            <p class="mb-0"><strong>Date of joining:</strong> {{ employee.date_of_joining | date: 'mediumDate' }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <a routerLink="/employees" class="btn btn-secondary mt-4">Back to list</a>
+  } @else {
+    <p class="text-secondary py-5 text-center">Loading…</p>
+  }
+</div>

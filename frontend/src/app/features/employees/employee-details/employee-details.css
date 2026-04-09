@@ -1,0 +1,10 @@
+:host {
+  color: #212529;
+}
+
+.detail-photo {
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  background: #e9ecef;
+}

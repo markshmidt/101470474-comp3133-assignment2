@@ -1,0 +1,47 @@
+<div class="auth-page">
+  <div class="auth-container">
+    <h2>Signup</h2>
+
+    <form [formGroup]="signupForm" (ngSubmit)="onSubmit()">
+      <div class="mb-3">
+        <label class="form-label">Username</label>
+        <input type="text" class="form-control" formControlName="username" autocomplete="username" />
+        @if (signupForm.controls.username.touched && signupForm.controls.username.invalid) {
+          <small class="text-danger d-block mt-1">Username (min 3 characters) is required</small>
+        }
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-control" formControlName="email" autocomplete="email" />
+        @if (signupForm.controls.email.touched && signupForm.controls.email.invalid) {
+          <small class="text-danger d-block mt-1">Valid email is required</small>
+        }
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        <input
+          type="password"
+          class="form-control"
+          formControlName="password"
+          autocomplete="new-password"
+        />
+        @if (signupForm.controls.password.touched && signupForm.controls.password.invalid) {
+          <small class="text-danger d-block mt-1">Password must be at least 6 characters</small>
+        }
+      </div>
+
+      <button type="submit" class="btn btn-success w-100">Create account</button>
+    </form>
+
+    @if (errorMessage) {
+      <p class="text-danger mt-3 mb-0">{{ errorMessage }}</p>
+    }
+
+    <p class="mt-4 mb-0 text-center text-secondary">
+      Already have an account?
+      <a routerLink="/login">Login</a>
+    </p>
+  </div>
+</div>

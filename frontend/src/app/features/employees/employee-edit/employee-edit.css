@@ -1,0 +1,5 @@
+.preview-thumb {
+  max-height: 140px;
+  max-width: 100%;
+  object-fit: contain;
+}

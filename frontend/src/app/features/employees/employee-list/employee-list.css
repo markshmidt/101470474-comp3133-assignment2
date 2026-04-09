@@ -1,0 +1,19 @@
+/* Readable text when Material body colors interact with Bootstrap tables */
+:host {
+  color: #212529;
+}
+
+.table:not(.table-dark) {
+  --bs-table-color: #212529;
+  color: #212529;
+}
+
+.table:not(.table-dark) tbody td {
+  color: #212529;
+}
+
+@media (max-width: 767.98px) {
+  .btn-group-vertical {
+    width: 100%;
+  }
+}

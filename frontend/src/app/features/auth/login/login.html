@@ -1,0 +1,39 @@
+<div class="auth-page">
+  <div class="auth-container">
+    <h2>Login</h2>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <div class="mb-3">
+        <label class="form-label">Username</label>
+        <input type="text" class="form-control" formControlName="username" autocomplete="username" />
+        @if (loginForm.controls.username.touched && loginForm.controls.username.invalid) {
+          <small class="text-danger d-block mt-1">Username is required</small>
+        }
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        <input
+          type="password"
+          class="form-control"
+          formControlName="password"
+          autocomplete="current-password"
+        />
+        @if (loginForm.controls.password.touched && loginForm.controls.password.invalid) {
+          <small class="text-danger d-block mt-1">Password must be at least 6 characters</small>
+        }
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100">Login</button>
+    </form>
+
+    @if (errorMessage) {
+      <p class="text-danger mt-3 mb-0">{{ errorMessage }}</p>
+    }
+
+    <p class="mt-4 mb-0 text-center text-secondary">
+      Don't have an account?
+      <a routerLink="/signup">Signup</a>
+    </p>
+  </div>
+</div>

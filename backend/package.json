@@ -1,0 +1,19 @@
+{
+  "name": "101470474-comp3133-assignment2-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "seed": "node src/seed-demo-employees.mjs",
+    "seed:clear": "node src/seed-demo-employees.mjs --clear"
+  },
+  "dependencies": {
+    "@apollo/server": "^4.11.2",
+    "bcryptjs": "^2.4.3",
+    "graphql": "^16.9.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.8.3"
+  }
+}

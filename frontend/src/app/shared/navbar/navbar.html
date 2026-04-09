@@ -1,0 +1,32 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-semibold" routerLink="/">Employee Hub</a>
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarMain"
+      aria-controls="navbarMain"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarMain">
+      @if (isLoggedIn()) {
+        <div class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <a class="nav-link" routerLink="/employees" routerLinkActive="active">Employees</a>
+          <a class="nav-link" routerLink="/employees/add" routerLinkActive="active">Add</a>
+          <button type="button" class="btn btn-outline-light btn-sm mt-2 mt-lg-0" (click)="logout()">
+            Logout
+          </button>
+        </div>
+      } @else {
+        <div class="navbar-nav ms-auto gap-2">
+          <a class="nav-link" routerLink="/login" routerLinkActive="active">Login</a>
+          <a class="nav-link" routerLink="/signup" routerLinkActive="active">Signup</a>
+        </div>
+      }
+    </div>
+  </div>
+</nav>
